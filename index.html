@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse School Of Technology</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['DM Sans', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
+          },
+          colors: {
+            ink: '#0a0a0a',
+            paper: '#ffffff',
+            rule: '#e5e5e5',
+            azure: '#1a56db',
+            'azure-dark': '#1341b5',
+            'azure-light': '#eff4ff',
+            muted: '#6b7280',
+            subtle: '#f4f4f5',
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fff;
+      color: #0a0a0a;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── Navbar ── */
+    #navbar {
+      transition: background 0.35s, box-shadow 0.35s, backdrop-filter 0.35s;
+
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    #navbar.scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 1px 0 #e5e5e5;
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-link {
+      position: relative;
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      color: #0a0a0a;
+      transition: color 0.2s;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #1a56db;
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: #1a56db;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* ── Hero ── */
+    #home {
+      background: #050508;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    .hero-glow-1 {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26, 86, 219, 0.18) 0%, transparent 70%);
+      top: -200px;
+      right: -150px;
+      pointer-events: none;
+      animation: pulse-glow 6s ease-in-out infinite;
+    }
+
+    .hero-glow-2 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26, 86, 219, 0.1) 0%, transparent 70%);
+      bottom: -200px;
+      left: -100px;
+      pointer-events: none;
+      animation: pulse-glow 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.08);
+        opacity: 0.7;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(26, 86, 219, 0.3);
+      background: rgba(26, 86, 219, 0.08);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1a56db;
+      animation: blink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.2;
+      }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6.5vw, 5.8rem);
+      font-weight: 900;
+      line-height: 1.03;
+      color: #fff;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-title .accent {
+      color: #1a56db;
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 300;
+      max-width: 38ch;
+      line-height: 1.75;
+    }
+
+    /* Floating tag chips */
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-family: 'Space Mono', monospace;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-tag i {
+      color: #1a56db;
+      font-size: 0.65rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #1a56db;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 14px 32px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: #1341b5;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26, 86, 219, 0.35);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      padding: 14px 28px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Hero counter row */
+    .hero-stat {
+      padding: 0 28px;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-stat:first-child {
+      border-left: none;
+      padding-left: 0;
+    }
+
+    /* ── Marquee ── */
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 36px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      white-space: nowrap;
+    }
+
+    .marquee-item::before {
+      content: '◆';
+      color: #1a56db;
+      font-size: 0.5rem;
+    }
+
+    /* ── Section labels ── */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1a56db;
+      margin-bottom: 14px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 2px;
+      background: #1a56db;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: #0a0a0a;
+      letter-spacing: -0.022em;
+    }
+
+    /* ── About ── */
+    .about-visual-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 20px;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    }
+
+    .about-visual-card:hover {
+      border-color: #1a56db;
+      box-shadow: 0 4px 24px rgba(26, 86, 219, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .about-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 28px;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    }
+
+    .about-card:hover {
+      border-color: #1a56db;
+      box-shadow: 0 4px 24px rgba(26, 86, 219, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .about-icon {
+      width: 48px;
+      height: 48px;
+      background: #eff4ff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #1a56db;
+      margin-bottom: 16px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .about-card:hover .about-icon {
+      background: #1a56db;
+      color: #fff;
+    }
+
+    /* ── Courses ── */
+    .course-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+      position: relative;
+    }
+
+    .course-card:hover {
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+      transform: translateY(-5px);
+      border-color: #1a56db;
+    }
+
+    .course-card-accent {
+      height: 4px;
+      background: linear-gradient(90deg, #1a56db, #4f8ef7);
+    }
+
+    .course-icon-wrap {
+      width: 56px;
+      height: 56px;
+      background: #eff4ff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.375rem;
+      color: #1a56db;
+      transition: background 0.25s;
+    }
+
+    .course-card:hover .course-icon-wrap {
+      background: #1a56db;
+      color: #fff;
+    }
+
+    .course-tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: #f4f4f5;
+      color: #6b7280;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .course-level {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1a56db;
+    }
+
+    /* ── Stats / Success ── */
+    #success {
+      background: #050508;
+    }
+
+    .stat-card {
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: border-color 0.25s, background 0.25s, transform 0.25s;
+    }
+
+    .stat-card:hover {
+      border-color: rgba(26, 86, 219, 0.4);
+      background: rgba(26, 86, 219, 0.06);
+      transform: translateY(-4px);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-icon-wrap {
+      width: 44px;
+      height: 44px;
+      background: rgba(26, 86, 219, 0.15);
+      border: 1px solid rgba(26, 86, 219, 0.25);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #1a56db;
+      margin: 0 auto 18px;
+    }
+
+    /* ── Testimonials ── */
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 32px;
+      transition: border-color 0.25s, background 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: rgba(26, 86, 219, 0.1);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(26, 86, 219, 0.3);
+      background: rgba(26, 86, 219, 0.04);
+    }
+
+    .testimonial-card blockquote {
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9375rem;
+      line-height: 1.8;
+    }
+
+    /* ── Contact ── */
+    .contact-input {
+      width: 100%;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9375rem;
+      color: #0a0a0a;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .contact-input:focus {
+      border-color: #1a56db;
+      box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+    }
+
+    .contact-input::placeholder {
+      color: #9ca3af;
+    }
+
+    .contact-label {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0a0a0a;
+      margin-bottom: 8px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .contact-detail:last-child {
+      border-bottom: none;
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      background: #eff4ff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a56db;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* ── Mobile Menu ── */
+    #mobile-menu {
+      display: none;
+      background: #fff;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    #mobile-menu.open {
+      display: block;
+    }
+
+    /* ── Scroll Reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #050508;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* ── Scroll progress bar ── */
+    #scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: #1a56db;
+      z-index: 9998;
+      width: 0%;
+      transition: width 0.05s linear;
+    }
+
+    /* Number counter animation */
+    .count-up {
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="scroll-bar"></div>
+
+  <!-- ═══════════════════════════════════════
+     NAVBAR
+  ═══════════════════════════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <!-- <div class="w-8 h-8 bg-azure rounded flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105">
+            <i class="fa-solid fa-graduation-cap text-white text-sm"></i>
+          </div>
+          <span class="font-display font-bold text-base text-ink leading-none">
+            My Education<br>
+            <span class="text-azure" style="font-family:'Space Mono',monospace; font-size:0.6rem; font-weight:400; letter-spacing:0.15em; text-transform:uppercase;">Institute</span>
+          </span> -->
+
+          <img src="./asetts/logo.pluse.png" alt="logo" style=" height:40px; object-fit:contain;">
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#courses" class="nav-link">Courses</a>
+          <a href="#success" class="nav-link">Success</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <!-- CTA + Hamburger -->
+        <div class="flex items-center gap-4">
+          <a href="#contact"
+            class="hidden md:inline-flex items-center gap-2 bg-azure text-white text-sm font-semibold px-5 py-2.5 rounded transition-all hover:bg-azure-dark hover:shadow-lg hover:shadow-blue-500/20">
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i> Enrol Now
+          </a>
+          <button id="hamburger" class="md:hidden w-9 h-9 flex flex-col justify-center items-center gap-1.5">
+            <span class="ham-line block h-0.5 w-5 bg-ink transition-all duration-300"></span>
+            <span class="ham-line block h-0.5 w-5 bg-ink transition-all duration-300"></span>
+            <span class="ham-line block h-0.5 w-5 bg-ink transition-all duration-300"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu">
+      <div class="max-w-7xl mx-auto px-6 pb-4 flex flex-col gap-1">
+        <a href="#home"
+          class="mobile-nav-link py-3 text-sm font-medium text-ink flex items-center gap-3 border-b border-rule">
+          <i class="fa-solid fa-house w-4 text-azure"></i> Home
+        </a>
+        <a href="#about"
+          class="mobile-nav-link py-3 text-sm font-medium text-ink flex items-center gap-3 border-b border-rule">
+          <i class="fa-solid fa-circle-info w-4 text-azure"></i> About
+        </a>
+        <a href="#courses"
+          class="mobile-nav-link py-3 text-sm font-medium text-ink flex items-center gap-3 border-b border-rule">
+          <i class="fa-solid fa-book-open w-4 text-azure"></i> Courses
+        </a>
+        <a href="#success"
+          class="mobile-nav-link py-3 text-sm font-medium text-ink flex items-center gap-3 border-b border-rule">
+          <i class="fa-solid fa-trophy w-4 text-azure"></i> Success
+        </a>
+        <a href="#contact" class="mobile-nav-link py-3 text-sm font-medium text-ink flex items-center gap-3">
+          <i class="fa-solid fa-envelope w-4 text-azure"></i> Contact
+        </a>
+        <a href="#contact" class="mt-3 btn-primary text-sm justify-center">
+          <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i> Enrol Now
+        </a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════
+     HERO
+  ═══════════════════════════════════════ -->
+  <section id="home" class="relative flex items-center min-h-screen pt-16">
+    <div class="hero-grid"></div>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-24 w-full">
+
+      <div class="max-w-3xl">
+
+        <div class="hero-badge mb-8">
+          <span class="dot"></span>
+          Now Enrolling — Cohort 2025
+        </div>
+
+        <h1 class="hero-title mb-6">
+          Learn. Build.<br>
+          <span class="accent">Succeed.</span>
+        </h1>
+
+        <p class="hero-sub mb-8">
+          Pulse School Of Technology equips aspiring developers with practical skills, mentorship, and industry exposure
+          needed to launch extraordinary careers in technology.
+        </p>
+
+        <!-- Tech tags -->
+        <div class="flex flex-wrap gap-2 mb-10">
+          <span class="hero-tag"><i class="fa-brands fa-react"></i> React</span>
+          <span class="hero-tag"><i class="fa-brands fa-node-js"></i> Node.js</span>
+          <span class="hero-tag"><i class="fa-brands fa-python"></i> Python</span>
+          <span class="hero-tag"><i class="fa-solid fa-mobile-screen"></i> Flutter</span>
+          <span class="hero-tag"><i class="fa-solid fa-pen-ruler"></i> Figma</span>
+          <span class="hero-tag"><i class="fa-brands fa-java"></i> Java</span>
+
+          <span class="hero-tag"><i class="fa-brands fa-react"></i> React Native</span>
+          <span class="hero-tag"><i class="fa-solid fa-database"></i> MongoDB</span>
+          <span class="hero-tag"><i class="fa-brands fa-node-js"></i> Express.js</span>
+          <span class="hero-tag"><i class="fa-solid fa-leaf"></i> Spring Boot</span>
+          <span class="hero-tag"><i class="fa-solid fa-database"></i> MySQL</span>
+        </div>
+
+        <div class="flex flex-wrap gap-4 mb-20">
+          <a href="#courses" class="btn-primary">
+            <i class="fa-solid fa-rocket text-sm"></i>
+            Get Started
+          </a>
+          <a href="#about" class="btn-outline">
+            <i class="fa-solid fa-play text-xs"></i>
+            Learn More
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex flex-wrap gap-0">
+          <div class="hero-stat pr-8 mr-8">
+            <div class="text-white font-display font-bold" style="font-size:1.6rem;">2,400+</div>
+            <div
+              style="font-family:'Space Mono',monospace; font-size:0.6rem; color:rgba(255,255,255,0.35); letter-spacing:0.12em; text-transform:uppercase; margin-top:3px;">
+              Graduates</div>
+          </div>
+          <div class="hero-stat pr-8 mr-8">
+            <div class="text-white font-display font-bold" style="font-size:1.6rem;">96%</div>
+            <div
+              style="font-family:'Space Mono',monospace; font-size:0.6rem; color:rgba(255,255,255,0.35); letter-spacing:0.12em; text-transform:uppercase; margin-top:3px;">
+              Job Placement</div>
+          </div>
+          <div class="hero-stat">
+            <div class="text-white font-display font-bold" style="font-size:1.6rem;">18</div>
+            <div
+              style="font-family:'Space Mono',monospace; font-size:0.6rem; color:rgba(255,255,255,0.35); letter-spacing:0.12em; text-transform:uppercase; margin-top:3px;">
+              Expert Instructors</div>
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+
+    <!-- <div>
+      <img src="./asetts/logoplus-removebg-preview.png" alt="">
+
+
+      <div class="flex flex-wrap gap-0">
+        <div class="hero-stat pr-8 mr-8">
+          <div class="text-white font-display font-bold" style="font-size:1.6rem;">2,400+</div>
+          <div
+            style="font-family:'Space Mono',monospace; font-size:0.6rem; color:rgba(255,255,255,0.35); letter-spacing:0.12em; text-transform:uppercase; margin-top:3px;">
+            Graduates</div>
+        </div>
+        <div class="hero-stat pr-8 mr-8">
+          <div class="text-white font-display font-bold" style="font-size:1.6rem;">96%</div>
+          <div
+            style="font-family:'Space Mono',monospace; font-size:0.6rem; color:rgba(255,255,255,0.35); letter-spacing:0.12em; text-transform:uppercase; margin-top:3px;">
+            Job Placement</div>
+        </div>
+        <div class="hero-stat">
+          <div class="text-white font-display font-bold" style="font-size:1.6rem;">18</div>
+          <div
+            style="font-family:'Space Mono',monospace; font-size:0.6rem; color:rgba(255,255,255,0.35); letter-spacing:0.12em; text-transform:uppercase; margin-top:3px;">
+            Expert Instructors</div>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+      style="color:rgba(255,255,255,0.25);">
+      <span
+        style="font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase;">Scroll</span>
+      <div style="width:1px; height:40px; background:linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+     MARQUEE
+  ═══════════════════════════════════════ -->
+  <div
+    style="background:#050508; border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06); padding:16px 0; overflow:hidden;">
+    <div class="marquee-track">
+      <span class="marquee-item">Web Development</span>
+     
+      <span class="marquee-item">UI/UX Design</span>
+      <span class="marquee-item">Python Programming</span>
+      <span class="marquee-item">React & Node.js</span>
+      <span class="marquee-item">Career Support</span>
+      <span class="marquee-item">Live Projects</span>
+      <span class="marquee-item">Industry Mentors</span>
+      <span class="marquee-item">Accredited Certs</span>
+      <span class="marquee-item">Small Cohorts</span>
+
+      <span class="marquee-item">Java</span>
+      <span class="marquee-item">Full Stack Development</span>
+      <span class="marquee-item">Backend Development</span>
+      <span class="marquee-item">Frontend Development</span>
+      <span class="marquee-item">Mobile App Development</span>
+      <span class="marquee-item">UI/UX Design</span>
+      <span class="marquee-item">API Development</span>
+      <span class="marquee-item">Database Management</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">Web Development</span>
+     
+      <span class="marquee-item">UI/UX Design</span>
+      <span class="marquee-item">Python Programming</span>
+      <span class="marquee-item">React & Node.js</span>
+      <span class="marquee-item">Career Support</span>
+      <span class="marquee-item">Live Projects</span>
+      <span class="marquee-item">Industry Mentors</span>
+      <span class="marquee-item">Accredited Certs</span>
+      <span class="marquee-item">Small Cohorts</span>
+
+      <span class="marquee-item">Java</span>
+      <span class="marquee-item">Full Stack Development</span>
+      <span class="marquee-item">Backend Development</span>
+      <span class="marquee-item">Frontend Development</span>
+      <span class="marquee-item">Mobile App Development</span>
+      <span class="marquee-item">UI/UX Design</span>
+      <span class="marquee-item">API Development</span>
+      <span class="marquee-item">Database Management</span>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+     ABOUT
+  ═══════════════════════════════════════ -->
+  <section id="about" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+      <div class="grid lg:grid-cols-2 gap-16 items-center mb-20">
+        <div class="reveal">
+          <span class="section-label">Who We Are</span>
+          <h2 class="section-title mb-6">
+            Building Developers<br>Who Make a Difference
+          </h2>
+          <p class="text-muted leading-relaxed mb-4 text-base">
+            We are a programming learning institute dedicated to helping students become skilled, job-ready developers.
+            From complete beginners to experienced coders looking to level up, our programmes are built around
+            real-world practice.
+          </p>
+          <p class="text-muted leading-relaxed text-base">
+            Our instructors are seasoned industry professionals who bring current, hands-on expertise into every lesson
+            — not just textbook theory.
+          </p>
+          <div class="mt-8 flex items-center gap-4">
+            <a href="#courses" class="btn-primary text-sm px-6 py-3">
+              <i class="fa-solid fa-book-open text-xs"></i> Explore Courses
+            </a>
+          </div>
+        </div>
+
+        <!-- Visual grid -->
+        <div class="reveal reveal-delay-2">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="about-visual-card">
+              <div class="mb-3 w-10 h-10 bg-azure-light rounded-lg flex items-center justify-center">
+                <i class="fa-solid fa-code text-azure text-base"></i>
+              </div>
+              <div class="font-semibold text-ink text-sm mb-1">500+ Coding Hours</div>
+              <div class="text-muted text-xs leading-relaxed">Hands-on projects from day one</div>
+            </div>
+            <div class="rounded-lg p-5 flex flex-col gap-2" style="background:#1a56db;">
+              <div class="mb-1 w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
+                <i class="fa-solid fa-users text-white text-base"></i>
+              </div>
+              <div class="font-semibold text-white text-sm">Small Cohorts</div>
+              <div class="text-white/60 text-xs leading-relaxed">Max 20 students per class</div>
+            </div>
+            <div class="rounded-lg p-5 flex flex-col gap-2" style="background:#050508;">
+              <div class="mb-1 w-10 h-10 bg-blue-900/40 rounded-lg flex items-center justify-center">
+                <i class="fa-solid fa-briefcase text-azure text-base"></i>
+              </div>
+              <div class="font-semibold text-white text-sm">Career Support</div>
+              <div class="text-white/40 text-xs leading-relaxed">CV reviews &amp; mock interviews</div>
+            </div>
+            <div class="about-visual-card">
+              <div class="mb-3 w-10 h-10 bg-azure-light rounded-lg flex items-center justify-center">
+                <i class="fa-solid fa-certificate text-azure text-base"></i>
+              </div>
+              <div class="font-semibold text-ink text-sm mb-1">Accredited Certs</div>
+              <div class="text-muted text-xs leading-relaxed">Recognised by industry partners</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strength Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="about-card reveal reveal-delay-1">
+          <div class="about-icon"><i class="fa-solid fa-star"></i></div>
+          <h3 class="font-semibold text-ink mb-2">Quality Education</h3>
+          <p class="text-muted text-sm leading-relaxed">Rigorous, up-to-date curriculum reviewed each term by industry
+            advisors.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-2">
+          <div class="about-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3 class="font-semibold text-ink mb-2">Practical Learning</h3>
+          <p class="text-muted text-sm leading-relaxed">Build real projects, not just toy exercises — graduate with a
+            portfolio.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-3">
+          <div class="about-icon"><i class="fa-solid fa-handshake"></i></div>
+          <h3 class="font-semibold text-ink mb-2">Career Support</h3>
+          <p class="text-muted text-sm leading-relaxed">Dedicated job-placement team connecting graduates with top
+            employers.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-4">
+          <div class="about-icon"><i class="fa-solid fa-industry"></i></div>
+          <h3 class="font-semibold text-ink mb-2">Industry Skills</h3>
+          <p class="text-muted text-sm leading-relaxed">Learn the tools, workflows, and practices used at leading tech
+            companies.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+     COURSES
+  ═══════════════════════════════════════ -->
+  <section id="courses" class="py-24" style="background:#f7f8fc;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+      <div class="text-center mb-14 reveal">
+        <span class="section-label" style="justify-content:center;">Our Programmes</span>
+        <h2 class="section-title">Find Your Path in Tech</h2>
+        <p class="text-muted mt-4 max-w-xl mx-auto text-base">
+          Four specialised tracks designed to take you from foundational concepts to professional-grade expertise.
+        </p>
+      </div>
+
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+  <!-- Web Design -->
+  <div class="course-card reveal reveal-delay-1">
+    <div class="course-card-accent"></div>
+    <div class="p-6">
+      <div class="course-icon-wrap mb-5"><i class="fa-solid fa-globe"></i></div>
+      <span class="course-tag mb-3 block">Beginner</span>
+      <h3 class="font-semibold text-ink text-base mb-2">Web Design</h3>
+      <p class="text-muted text-sm leading-relaxed mb-5">
+        Learn HTML, CSS, JavaScript, Bootstrap, and jQuery by building real-world responsive websites.
+      </p>
+      <div class="flex items-center justify-between border-t border-rule pt-4">
+        <span class="flex items-center gap-2 text-xs text-muted">
+          <i class="fa-regular fa-clock text-azure"></i> 1 Month
+        </span>
+        <span class="course-level">LKR 2,000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MERN Stack -->
+  <div class="course-card reveal reveal-delay-2">
+    <div class="course-card-accent"></div>
+    <div class="p-6">
+      <div class="course-icon-wrap mb-5"><i class="fa-brands fa-react"></i></div>
+      <span class="course-tag mb-3 block">Advanced</span>
+      <h3 class="font-semibold text-ink text-base mb-2">Advanced Web Development (MERN)</h3>
+      <p class="text-muted text-sm leading-relaxed mb-5">
+        Build real-world full-stack applications using MongoDB, Express.js, React, and Node.js.
+      </p>
+      <div class="flex items-center justify-between border-t border-rule pt-4">
+        <span class="flex items-center gap-2 text-xs text-muted">
+          <i class="fa-regular fa-clock text-azure"></i> 3 Months
+        </span>
+        <span class="course-level">LKR 12,000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Development -->
+  <div class="course-card reveal reveal-delay-3">
+    <div class="course-card-accent"></div>
+    <div class="p-6">
+      <div class="course-icon-wrap mb-5"><i class="fa-solid fa-mobile-screen"></i></div>
+      <span class="course-tag mb-3 block">Intermediate</span>
+      <h3 class="font-semibold text-ink text-base mb-2">App Development</h3>
+      <p class="text-muted text-sm leading-relaxed mb-5">
+        Develop real-world mobile apps using React Native and Flutter with API integration.
+      </p>
+      <div class="flex items-center justify-between border-t border-rule pt-4">
+        <span class="flex items-center gap-2 text-xs text-muted">
+          <i class="fa-regular fa-clock text-azure"></i> 1 Month
+        </span>
+        <span class="course-level">LKR 12,000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advanced Programming (Java Focus) -->
+  <div class="course-card reveal reveal-delay-4">
+    <div class="course-card-accent"></div>
+    <div class="p-6">
+      <div class="course-icon-wrap mb-5"><i class="fa-brands fa-java"></i></div>
+      <span class="course-tag mb-3 block">Core + Advanced</span>
+      <h3 class="font-semibold text-ink text-base mb-2">Advanced Programming (Java)</h3>
+      <p class="text-muted text-sm leading-relaxed mb-5">
+        Master OOP concepts, Java fundamentals, and build desktop applications using JavaFX with real-world projects.
+      </p>
+      <div class="flex items-center justify-between border-t border-rule pt-4">
+        <span class="flex items-center gap-2 text-xs text-muted">
+          <i class="fa-regular fa-clock text-azure"></i> 3 Months
+        </span>
+        <span class="course-level">LKR 10,000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullstack (Spring Boot Focus) -->
+  <div class="course-card reveal reveal-delay-5">
+    <div class="course-card-accent"></div>
+    <div class="p-6">
+      <div class="course-icon-wrap mb-5"><i class="fa-solid fa-layer-group"></i></div>
+      <span class="course-tag mb-3 block">Professional</span>
+      <h3 class="font-semibold text-ink text-base mb-2">Fullstack Development</h3>
+      <p class="text-muted text-sm leading-relaxed mb-5">
+        Build enterprise-level applications using Spring Boot, REST APIs, databases, and frontend integration with real-world projects.
+      </p>
+      <div class="flex items-center justify-between border-t border-rule pt-4">
+        <span class="flex items-center gap-2 text-xs text-muted">
+          <i class="fa-regular fa-clock text-azure"></i> 4 Months
+        </span>
+        <span class="course-level">LKR 20,000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI/UX -->
+  <div class="course-card reveal reveal-delay-6">
+    <div class="course-card-accent"></div>
+    <div class="p-6">
+      <div class="course-icon-wrap mb-5"><i class="fa-solid fa-pen-ruler"></i></div>
+      <span class="course-tag mb-3 block">Design</span>
+      <h3 class="font-semibold text-ink text-base mb-2">UI/UX Design</h3>
+      <p class="text-muted text-sm leading-relaxed mb-5">
+        Create modern UI/UX designs using Figma and Adobe tools with practical design projects.
+      </p>
+      <div class="flex items-center justify-between border-t border-rule pt-4">
+        <span class="flex items-center gap-2 text-xs text-muted">
+          <i class="fa-regular fa-clock text-azure"></i> 1 Month
+        </span>
+        <span class="course-level">LKR 5,000</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+      <div class="text-center mt-12 reveal">
+        <a href="#contact" class="btn-primary">
+          <i class="fa-solid fa-paper-plane text-xs"></i> Apply for a Course
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+     SUCCESS STORIES
+  ═══════════════════════════════════════ -->
+  <section id="success" class="py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+      <div class="text-center mb-14 reveal">
+        <span class="section-label" style="color:#1a56db; justify-content:center;">Outcomes</span>
+        <h2 class="section-title" style="color:#fff;">Success by the Numbers</h2>
+        <p class="mt-4 max-w-lg mx-auto text-sm" style="color:rgba(255,255,255,0.4)">
+          Real results from real students who committed to the journey.
+        </p>
+      </div>
+
+      <!-- Stat Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+        <div class="stat-card reveal reveal-delay-1">
+          <div class="stat-icon-wrap"><i class="fa-solid fa-user-graduate"></i></div>
+          <div class="stat-num"><span class="count-up" data-target="2400">0</span></div>
+          <div class="text-xs mt-2"
+            style="font-family:'Space Mono',monospace; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.3)">
+            Graduates</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-2">
+          <div class="stat-icon-wrap"><i class="fa-solid fa-diagram-project"></i></div>
+          <div class="stat-num"><span class="count-up" data-target="8000">0</span>+</div>
+          <div class="text-xs mt-2"
+            style="font-family:'Space Mono',monospace; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.3)">
+            Projects Built</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-3">
+          <div class="stat-icon-wrap"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="stat-num"><span class="count-up" data-target="96">0</span>%</div>
+          <div class="text-xs mt-2"
+            style="font-family:'Space Mono',monospace; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.3)">
+            Job Placement</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-4">
+          <div class="stat-icon-wrap"><i class="fa-solid fa-building"></i></div>
+          <div class="stat-num"><span class="count-up" data-target="120">0</span>+</div>
+          <div class="text-xs mt-2"
+            style="font-family:'Space Mono',monospace; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.3)">
+            Hiring Partners</div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="flex items-center gap-1 mb-4">
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+          </div>
+          <blockquote class="mb-5">
+            "The Web Development course completely transformed my career. Within two months of graduating I had three
+            job offers — the portfolio work we did was the key."
+          </blockquote>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-full bg-azure flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+              A</div>
+            <div>
+              <div class="text-white text-sm font-semibold">Aisha Tan</div>
+              <div class="text-xs" style="color:rgba(255,255,255,0.3); font-family:'Space Mono',monospace;">Frontend
+                Dev, Shopee</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="flex items-center gap-1 mb-4">
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+          </div>
+          <blockquote class="mb-5">
+            "I started from zero coding knowledge. The Programming Basics track gave me a rock-solid foundation, and now
+            I'm a junior engineer at a fintech startup."
+          </blockquote>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-full bg-blue-900/50 border border-azure/30 flex items-center justify-center text-azure text-sm font-bold flex-shrink-0">
+              M</div>
+            <div>
+              <div class="text-white text-sm font-semibold">Marcus Lim</div>
+              <div class="text-xs" style="color:rgba(255,255,255,0.3); font-family:'Space Mono',monospace;">Junior Eng,
+                StashAway</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="flex items-center gap-1 mb-4">
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+            <i class="fa-solid fa-star text-azure text-xs"></i>
+            <i class="fa-solid fa-star-half-stroke text-azure text-xs"></i>
+          </div>
+          <blockquote class="mb-5">
+            "The UI/UX Design programme is genuinely world-class. The instructors pushed us to think like product
+            designers, not just visual artists."
+          </blockquote>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-full bg-azure flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+              P</div>
+            <div>
+              <div class="text-white text-sm font-semibold">Priya Nair</div>
+              <div class="text-xs" style="color:rgba(255,255,255,0.3); font-family:'Space Mono',monospace;">Product
+                Designer, Grab</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+     CONTACT
+  ═══════════════════════════════════════ -->
+  <section id="contact" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+      <div class="text-center mb-14 reveal">
+        <span class="section-label" style="justify-content:center;">Get in Touch</span>
+        <h2 class="section-title">Start Your Journey Today</h2>
+        <p class="text-muted mt-4 max-w-md mx-auto text-base">
+          Have questions about our courses? Ready to enrol? We'd love to hear from you.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-12">
+
+        <!-- Form -->
+        <form id="contactForm" class="lg:col-span-3 reveal">
+          <input type="hidden" name="access_key" value="c869dc73-137a-4fc4-b78f-6a92eac7eab8">
+
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="contact-label">Full Name</label>
+              <input name="name" id="f-name" type="text" class="contact-input" placeholder="John Doe" required />
+            </div>
+            <div>
+              <label class="contact-label">Email Address</label>
+              <input name="email" id="f-email" type="email" class="contact-input" placeholder="john@example.com"
+                required />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="contact-label">Subject</label>
+            <input name="subject" id="f-subject" type="text" class="contact-input" placeholder="Course enquiry..." />
+          </div>
+
+          <div class="mb-6">
+            <label class="contact-label">Message</label>
+            <textarea name="message" id="f-message" rows="5" class="contact-input resize-none"
+              placeholder="Tell us about yourself and your goals..." required></textarea>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn-primary w-full justify-center">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+            Send Message
+          </button>
+        </form>
+
+        <!-- Details -->
+        <div class="lg:col-span-2 reveal reveal-delay-2">
+          <div class="mb-6">
+            <h3 class="font-semibold text-ink mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-azure"></i>
+              Contact Details
+            </h3>
+            <p class="text-muted text-sm">We typically respond within one business day.</p>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <div class="contact-label mb-0.5">Email</div>
+              <div class="text-ink text-sm font-medium">hello@myeduinstitute.sg</div>
+              <div class="text-muted text-xs">Admissions &amp; General Enquiries</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="contact-label mb-0.5">Phone</div>
+              <div class="text-ink text-sm font-medium">+65 6123 4567</div>
+              <div class="text-muted text-xs">Mon–Fri, 9:00am – 6:00pm SGT</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <div class="contact-label mb-0.5">Location</div>
+              <div class="text-ink text-sm font-medium">10 Anson Road, #12-05</div>
+              <div class="text-muted text-xs">International Plaza, Singapore 079903</div>
+            </div>
+          </div>
+
+          <!-- Social -->
+          <div class="mt-8">
+            <div class="contact-label mb-4">Follow Us</div>
+            <div class="flex gap-3">
+              <a href="#"
+                class="w-9 h-9 rounded-lg border border-rule flex items-center justify-center text-muted text-sm transition-all hover:border-azure hover:text-azure hover:bg-azure-light">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="#"
+                class="w-9 h-9 rounded-lg border border-rule flex items-center justify-center text-muted text-sm transition-all hover:border-azure hover:text-azure hover:bg-azure-light">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="#"
+                class="w-9 h-9 rounded-lg border border-rule flex items-center justify-center text-muted text-sm transition-all hover:border-azure hover:text-azure hover:bg-azure-light">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a href="#"
+                class="w-9 h-9 rounded-lg border border-rule flex items-center justify-center text-muted text-sm transition-all hover:border-azure hover:text-azure hover:bg-azure-light">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Map placeholder -->
+          <div class="mt-8 rounded-lg overflow-hidden border border-rule"
+            style="height:140px; background:linear-gradient(135deg,#eff4ff,#e8effe); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;">
+            <i class="fa-solid fa-map-location-dot text-azure" style="font-size:1.5rem;"></i>
+            <span
+              style="font-family:'Space Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:#1a56db;">Singapore
+              079903</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="py-14">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid md:grid-cols-4 gap-10 mb-10">
+
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <a href="#home" class="flex items-center gap-3 mb-4">
+            <!-- <div class="w-8 h-8 bg-azure rounded flex items-center justify-center">
+              <i class="fa-solid fa-graduation-cap text-white text-sm"></i>
+            </div>
+            <span class="font-display font-bold text-white text-base">My Education Institute</span> -->
+
+            <img src="./asetts/2logo-removebg-preview.png" alt="logo" style=" height:40px; object-fit:contain;">
+          </a>
+          <p class="text-sm leading-relaxed" style="color:rgba(255,255,255,0.3); max-width:28ch;">
+            Helping students become skilled developers through quality, practical education.
+          </p>
+          <div class="flex gap-3 mt-5">
+            <a href="#"
+              class="w-8 h-8 rounded border flex items-center justify-center text-sm transition-all hover:border-azure hover:text-azure"
+              style="border-color:rgba(255,255,255,0.1); color:rgba(255,255,255,0.3);">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="#"
+              class="w-8 h-8 rounded border flex items-center justify-center text-sm transition-all hover:border-azure hover:text-azure"
+              style="border-color:rgba(255,255,255,0.1); color:rgba(255,255,255,0.3);">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#"
+              class="w-8 h-8 rounded border flex items-center justify-center text-sm transition-all hover:border-azure hover:text-azure"
+              style="border-color:rgba(255,255,255,0.1); color:rgba(255,255,255,0.3);">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <div
+            style="font-family:'Space Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:16px;">
+            Quick Links</div>
+          <ul class="space-y-2.5">
+            <li><a href="#home" class="text-sm transition-colors hover:text-white"
+                style="color:rgba(255,255,255,0.4)">Home</a></li>
+            <li><a href="#about" class="text-sm transition-colors hover:text-white"
+                style="color:rgba(255,255,255,0.4)">About</a></li>
+            <li><a href="#courses" class="text-sm transition-colors hover:text-white"
+                style="color:rgba(255,255,255,0.4)">Courses</a></li>
+            <li><a href="#success" class="text-sm transition-colors hover:text-white"
+                style="color:rgba(255,255,255,0.4)">Success Stories</a></li>
+            <li><a href="#contact" class="text-sm transition-colors hover:text-white"
+                style="color:rgba(255,255,255,0.4)">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Programmes -->
+        <div>
+          <div
+            style="font-family:'Space Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:16px;">
+            Programmes</div>
+          <ul class="space-y-2.5">
+            <li><a href="#courses" class="text-sm transition-colors hover:text-white"
+                style="color:rgba(255,255,255,0.4)">Web Design</a></li>
+            <li><a href="#courses" class="text-sm transition-colors hover:text-white"
+                style="color:rgba(255,255,255,0.4)">Advanced Web Development (MERN)</a></li>
+            <li><a href="#courses" class="text-sm transition-colors hover:text-white"
+                style="color:rgba(255,255,255,0.4)">App Development</a></li>
+            <li><a href="#courses" class="text-sm transition-colors hover:text-white"
+                style="color:rgba(255,255,255,0.4)">Advanced Programming (Java)</a></li>
+             <li><a href="#courses" class="text-sm transition-colors hover:text-white"
+                style="color:rgba(255,255,255,0.4)">Fullstack Development</a></li>
+            <li><a href="#courses" class="text-sm transition-colors hover:text-white"
+                style="color:rgba(255,255,255,0.4)">UI/UX Design</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t pt-6 flex flex-col sm:flex-row items-center justify-between gap-3"
+        style="border-color:rgba(255,255,255,0.06)">
+        <p class="text-xs" style="font-family:'Space Mono',monospace; color:rgba(255,255,255,0.2);">
+          &copy; 2025 Pulse School Of Technology. All rights reserved.
+        </p>
+        <p class="text-xs" style="color:rgba(255,255,255,0.15);">
+          Built to inspire the next generation of developers.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════
+     JAVASCRIPT
+  ═══════════════════════════════════════ -->
+  <script>
+    $(function () {
+
+      /* ── Scroll progress bar ── */
+      $(window).on('scroll', function () {
+        const scrollTop = $(this).scrollTop();
+        const docHeight = $(document).height() - $(window).height();
+        const progress = (scrollTop / docHeight) * 100;
+        $('#scroll-bar').css('width', progress + '%');
+      });
+
+      /* ── Navbar scroll effect ── */
+      $(window).on('scroll', function () {
+        if ($(this).scrollTop() > 60) {
+          $('#navbar').addClass('scrolled');
+        } else {
+          $('#navbar').removeClass('scrolled');
+        }
+      });
+
+      /* ── Mobile menu toggle ── */
+      $('#hamburger').on('click', function () {
+        $('#mobile-menu').toggleClass('open');
+        const lines = $(this).find('.ham-line');
+        if ($('#mobile-menu').hasClass('open')) {
+          lines.eq(0).css({ transform: 'translateY(8px) rotate(45deg)' });
+          lines.eq(1).css({ opacity: '0', transform: 'scaleX(0)' });
+          lines.eq(2).css({ transform: 'translateY(-8px) rotate(-45deg)' });
+        } else {
+          lines.css({ transform: '', opacity: '' });
+        }
+      });
+
+      /* ── Close mobile menu on link click ── */
+      $('.mobile-nav-link').on('click', function () {
+        $('#mobile-menu').removeClass('open');
+        $('#hamburger .ham-line').css({ transform: '', opacity: '' });
+      });
+
+      /* ── Smooth scroll ── */
+      $('a[href^="#"]').on('click', function (e) {
+        const target = $(this.hash);
+        if (target.length) {
+          e.preventDefault();
+          const offset = $('#navbar').outerHeight() || 64;
+          $('html, body').animate({ scrollTop: target.offset().top - offset }, 600, 'swing');
+        }
+      });
+
+      /* ── Scroll reveal ── */
+      function checkReveal() {
+        const windowBottom = $(window).scrollTop() + $(window).height();
+        $('.reveal').each(function () {
+          if ($(this).offset().top < windowBottom - 60) {
+            $(this).addClass('visible');
+          }
+        });
+      }
+      $(window).on('scroll', checkReveal);
+      checkReveal();
+
+      /* ── Count-up animation ── */
+      let counted = false;
+      function runCounters() {
+        if (counted) return;
+        const section = $('#success');
+        if (!section.length) return;
+        const sectionTop = section.offset().top;
+        if ($(window).scrollTop() + $(window).height() > sectionTop + 100) {
+          counted = true;
+          $('.count-up').each(function () {
+            const $el = $(this);
+            const target = parseInt($el.data('target'));
+            const duration = 1600;
+            const step = target / (duration / 16);
+            let current = 0;
+            const timer = setInterval(function () {
+              current += step;
+              if (current >= target) {
+                current = target;
+                clearInterval(timer);
+              }
+              $el.text(Math.floor(current).toLocaleString());
+            }, 16);
+          });
+        }
+      }
+      $(window).on('scroll', runCounters);
+      runCounters();
+
+    });
+  </script>
+
+  <!-- Contact form submission -->
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const form = e.target;
+      const formData = new FormData(form);
+
+      const name = formData.get("name")?.trim();
+      const email = formData.get("email")?.trim();
+      const message = formData.get("message")?.trim();
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name) {
+        Swal.fire({ icon: 'warning', title: 'Name required', text: 'Please enter your full name.', confirmButtonColor: '#1a56db' });
+        return;
+      }
+      if (!email || !emailRe.test(email)) {
+        Swal.fire({ icon: 'warning', title: 'Valid email required', text: 'Please enter a valid email address.', confirmButtonColor: '#1a56db' });
+        return;
+      }
+      if (!message) {
+        Swal.fire({ icon: 'warning', title: 'Message required', text: 'Please write a short message before sending.', confirmButtonColor: '#1a56db' });
+        return;
+      }
+
+      const btn = form.querySelector("button[type='submit']");
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i> Sending...';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData
+        });
+        const result = await response.json();
+
+        if (response.ok) {
+          Swal.fire({
+            icon: 'success',
+            title: 'Message Sent!',
+            html: `Thank you, <strong>${name}</strong>. We'll be in touch within one business day.`,
+            confirmButtonText: 'Back to Site',
+            confirmButtonColor: '#1a56db',
+          });
+          form.reset();
+        } else {
+          Swal.fire({ icon: 'error', title: 'Error!', text: result.message, confirmButtonColor: '#1a56db' });
+        }
+      } catch (error) {
+        Swal.fire({ icon: 'error', title: 'Network Error', text: 'Please check your connection.', confirmButtonColor: '#1a56db' });
+      }
+
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i> Send Message';
+      btn.disabled = false;
+    });
+  </script>
+
+</body>
+
+</html>
